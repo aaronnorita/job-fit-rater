@@ -1,0 +1,9 @@
+# Personal data - never commit
+job_context.md
+job_context*.md
+!job_context.example.md
+aaron_job_context*
+*.pdf
+.env
+__pycache__/
+.DS_Store
