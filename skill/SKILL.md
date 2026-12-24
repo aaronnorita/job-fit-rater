@@ -20,7 +20,7 @@ Default: Fit 45% - Earning Potential 10% - Work-Life Balance 25% - Prestige 20%.
 
 Conditional shift, only if the Fit composite is 80 or higher: Fit 50% - Earning 13% - Work-Life Balance 27% - Prestige 10%. When Fit is already excellent, prestige's validation role matters less.
 
-Always compute Fit first, then choose the weight set, then compute the composite.
+Fit is computed first because it decides the weight set. The script below does this; do not do the arithmetic yourself.
 
 ### Fit sub-factors (35/25/20/20)
 
@@ -30,6 +30,16 @@ Always compute Fit first, then choose the weight set, then compute the composite
 - **Career trajectory (20%)**: does it move them along the arc in their context file, and is it an improvement over their current role? Check the role-title priority order.
 
 Score each sub-factor independently before combining. Do not substitute a single holistic "how excited would they be" impression for the weighted calculation.
+
+## Compute with the script (every scored role)
+
+Judge the seven sub-scores (0-100), then run `scoring.py` from this skill's folder with them:
+
+```bash
+python3 "${CLAUDE_SKILL_DIR}/scoring.py" '{"skill":0,"interest":0,"experience":0,"trajectory":0,"earning":0,"wlb":0,"prestige":0}'
+```
+
+Replace each 0 with your sub-score. Report the `fit`, `composite`, `weights_used`, `verdict` and `reach` it returns, unchanged. The weights, tiers and Reach rules below explain what the script does. If it cannot be run, say so and label the arithmetic as done by hand.
 
 ## Verdict tiers
 

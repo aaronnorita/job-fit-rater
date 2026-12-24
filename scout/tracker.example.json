@@ -1,0 +1,14 @@
+{
+  "last_updated": "2030-01-15",
+  "applied_externally": [
+    {"company": "Example Ledger Co", "role": "Implementation Engineer", "detected": "2030-01-14", "source": "application confirmation email"}
+  ],
+  "evaluated": [
+    {"company": "Northwind Analytics", "role": "Associate AI Workflow Engineer", "score": 72.9, "verdict": "Apply if Aligned", "status": "active", "detected": "2030-01-15", "reason": "Gap in production agent experience"},
+    {"company": "Fictional Freight", "role": "Senior Platform Engineer", "score": null, "verdict": "Skip", "status": "skipped", "detected": "2030-01-15", "reason": "Requires 7+ years"}
+  ],
+  "interviews_held_or_scheduled": [],
+  "pending_action_items": [
+    {"item": "Review reply draft to a recruiter", "detail": "Draft asks for pay range and scope", "detected": "2030-01-15", "status": "open"}
+  ]
+}

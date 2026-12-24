@@ -7,3 +7,5 @@ aaron_job_context*
 .env
 __pycache__/
 .DS_Store
+tracker.json
+tracker*.bak*

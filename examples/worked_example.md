@@ -43,5 +43,5 @@ Build and maintain LLM-powered automations that replace manual reporting and rec
 Reproduce the arithmetic:
 
 ```bash
-python3 scoring.py '{"skill":75,"interest":80,"experience":70,"trajectory":75,"earning":70,"wlb":80,"prestige":60}'
+python3 skill/scoring.py '{"skill":75,"interest":80,"experience":70,"trajectory":75,"earning":70,"wlb":80,"prestige":60}'
 ```

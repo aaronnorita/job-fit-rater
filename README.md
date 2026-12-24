@@ -1,5 +1,9 @@
 # Job Fit Rater
 
+This repo has two parts: a **rater** that scores one job description, and a **[job scout](scout/README.md)** template, a scheduled agent that finds roles, scores them with the rater and drafts outreach for review.
+
+## The rater
+
 A personal framework, packaged as a Claude Code skill, that scores a job description 0-100 on **Fit**, **Earning Potential**, **Work-Life Balance** and **Prestige**, then returns a composite, a verdict, a Reach flag and a separate odds read.
 
 I built this by directing Claude Code: I defined the framework, the weights and the failure modes I wanted guarded against, and iterated on it against real job postings. The skill has been revised many times as I caught it taking shortcuts (for example, replacing the weighted calculation with a gut-feel impression).
@@ -8,7 +12,7 @@ I built this by directing Claude Code: I defined the framework, the weights and 
 
 - `skill/SKILL.md` is the rules engine: weights, Fit sub-factors, verdict tiers, Reach flag, odds read.
 - `job_context.example.md` is the template for the personal data the skill reads (comp floor, locations, role priorities, accuracy rules). Your filled-in `job_context.md` is gitignored.
-- `scoring.py` does the arithmetic deterministically. The model judges the sub-scores; code applies the weights and thresholds so they are identical every run.
+- `skill/scoring.py` does the arithmetic deterministically. The model judges the sub-scores, then the skill has it run the script, which applies the weights and thresholds so they are identical every run.
 - `tests/` checks the weights, the 80+ conditional shift, verdict boundaries and Reach logic.
 - `examples/worked_example.md` walks through a fictional posting end to end.
 
@@ -24,7 +28,7 @@ I built this by directing Claude Code: I defined the framework, the weights and 
 
 ```bash
 cp job_context.example.md job_context.md   # fill in your details
-mkdir -p ~/.claude/skills/job-fit-rater && cp skill/SKILL.md ~/.claude/skills/job-fit-rater/
+mkdir -p ~/.claude/skills/job-fit-rater && cp skill/SKILL.md skill/scoring.py ~/.claude/skills/job-fit-rater/
 ```
 
 Then paste a job description into Claude Code from the folder containing your `job_context.md`.
